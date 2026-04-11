@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#b8749d">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="Assets/images/icon-192.png">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Felipa&family=Italianno&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="style.css">
+  <title>Azimas & Sarah - Archived Memories</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="flex flex-col min-h-screen">
+
+  <header class="w-full text-center mt-[10px] px-6">
+    <h1 id="header-name" class="text-2xl md:text-3xl font-light tracking-[0.2em]">
+      Azimas & Sarah
+    </h1>
+    <p class="accent-text text-3xl md:text-4xl font-medium tracking-widest mt-1">
+      Archived Memories
+    </p>
+  </header>
+
+  <main class="flex-grow flex flex-col items-center p-6 space-y-8">
+
+    <div class="image-profile-container">
+      <img src="profile.jpg" alt="Our Memories"
+        class="w-full h-full object-cover rounded-full grayscale-[40%] brightness-75" />
+    </div>
+
+    <section class="w-full">
+      <div class="swiper mySwiper">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide"><img src="Assets/images/Memory 1.jpg" alt="Memory 1"></div>
+          <div class="swiper-slide"><img src="Assets/images/Memory 2.jpg" alt="Memory 2"></div>
+          <div class="swiper-slide"><img src="Assets/images/Memory 3.jpg" alt="Memory 3"></div>
+          <div class="swiper-slide"><img src="Assets/images/Memory 4.jpg" alt="Memory 4"></div>
+          <div class="swiper-slide"><img src="Assets/images/Memory 5.jpg" alt="Memory 5"></div>
+          <div class="swiper-slide"><img src="Assets/images/Memory 6.jpg" alt="Memory 6"></div>
+          <div class="swiper-slide"><img src="Assets/images/Memory 7.jpg" alt="Memory 7"></div>
+          <div class="swiper-slide"><img src="Assets/images/Memory 8.jpg" alt="Memory 8"></div>
+          <div class="swiper-slide"><img src="Assets/images/Memory 9.jpg" alt="Memory 9"></div>
+          <div class="swiper-slide"><img src="Assets/images/Memory 10.jpg" alt="Memory 10"></div>
+          <div class="swiper-slide"><img src="Assets/images/Memory 11.jpg" alt="Memory 11"></div>
+          <div class="swiper-slide"><img src="Assets/images/Memory 12.jpg" alt="Memory 12"></div>
+          <div class="swiper-slide"><img src="Assets/images/Memory 13.jpg" alt="Memory 13"></div>
+          <div class="swiper-slide"><img src="Assets/images/Memory 14.jpg" alt="Memory 14"></div>
+          <div class="swiper-slide"><img src="Assets/images/Memory 15.jpg" alt="Memory 15"></div>
+          <div class="swiper-slide"><img src="Assets/images/Memory 16.jpg" alt="Memory 16"></div>
+          <div class="swiper-slide"><img src="Assets/images/Memory 17.jpg" alt="Memory 17"></div>
+          <div class="swiper-slide"><img src="Assets/images/Memory 18.jpg" alt="Memory 18"></div>
+          <div class="swiper-slide"><img src="Assets/images/Memory 19.jpg" alt="Memory 19"></div>
+          <div class="swiper-slide"><img src="Assets/images/Memory 20.jpg" alt="Memory 20"></div>
+          <div class="swiper-slide"><img src="Assets/images/Memory 21.jpg" alt="Memory 21"></div>
+          <div class="swiper-slide"><img src="Assets/images/Memory 22.jpg" alt="Memory 22"></div>
+          <div class="swiper-slide"><img src="Assets/images/Memory 23.jpg" alt="Memory 23"></div>
+          <div class="swiper-slide"><img src="Assets/images/Memory 24.jpg" alt="Memory 24"></div>
+          <div class="swiper-slide"><img src="Assets/images/Memory 25.jpg" alt="Memory 25"></div>
+        </div>
+      </div>
+      <p class="text-center text-[10px] opacity-40 mt-4 tracking-widest italic">
+        Swipe to shuffle memories
+      </p>
+    </section>
+
+    <section class="w-full max-w-[280px] mt-12 pb-20">
+      <h2 class="text-center font-light tracking-[0.3em] uppercase text-[10px] mb-6 opacity-60">Personal Notes</h2>
+
+      <div class="note-widget mb-10 space-y-4">
+        <input type="text" id="noteTitle" placeholder="Title..." class="widget-input font-bold">
+        <input type="text" id="noteDate" placeholder="Date (e.g. 12 April 2026)..." class="widget-input manual-date">
+        <textarea id="noteText" placeholder="Write your note here..." class="widget-input h-20 resize-none"></textarea>
+
+        <button onclick="addNote()"
+          class="w-full py-2 mt-2 text-[10px] uppercase tracking-widest bg-[rgb(184,116,157)] text-white rounded-lg opacity-70 hover:opacity-100 transition">
+          Store Memory
+        </button>
+      </div>
+
+      <div id="notesContainer" class="space-y-6">
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pb-10 text-center opacity-20 text-[10px] tracking-[0.3em] uppercase">
+    Memories remain, even when we part.
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="script.js"></script>
+
+</body>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js')
+      .then(() => console.log("PWA Ready"))
+      .catch((err) => console.log("PWA Failed", err));
+  }
+</script>
+
+</html>

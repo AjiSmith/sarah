@@ -1,0 +1,101 @@
+    :root {
+      --accent-mauve: rgb(184, 116, 157);
+      --bg-grey: #1a1a1a;
+    }
+
+    body {
+      background-color: var(--bg-grey);
+      color: #d1d5db;
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    header h1 {
+      font-family: 'Felipa', cursive;
+    }
+
+    header p {
+      font-family: 'Italianno', cursive;
+    }
+
+    /* Selaras dengan lebar teks - Sekitar 200px-250px untuk mobile */
+    .image-profile-container {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      margin: 0 auto;
+    }
+
+    .image-profile-container::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle, transparent 35%, var(--bg-grey) 92%);
+      border-radius: 9999px;
+    }
+
+    .accent-text {
+      color: var(--accent-mauve);
+    }
+
+    /* Swiper / Shuffle Card Styles */
+    .swiper {
+      width: 220px;
+      /* Menyesuaikan lebar foto profil & teks header */
+      height: auto;
+      /* Biarkan tinggi menyesuaikan rasio */
+      margin-top: 2rem;
+    }
+
+    .swiper-slide {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      /* Border radius lebih halus untuk kartu kecil */
+      background-color: #2a2a2a;
+      border: 1px solid rgba(184, 116, 157, 0.15);
+      overflow: hidden;
+      /* Memberikan rasio portrait yang estetis jika gambar bervariasi */
+      aspect-ratio: 3 / 4;
+    }
+
+    .swiper-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      /* Memastikan gambar memenuhi kartu tanpa distorsi */
+      filter: grayscale(20%) brightness(90%);
+    }
+
+    .note-widget {
+      background: linear-gradient(145deg, #222222, #1c1c1c);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 10px 10px 20px #151515, -5px -5px 15px #252525;
+    }
+
+    /* Input Styles */
+    .widget-input {
+      background: transparent;
+      border-bottom: 1px solid rgba(184, 116, 157, 0.3);
+      color: #d1d5db;
+      font-size: 13px;
+      width: 100%;
+      outline: none;
+      padding: 4px 0;
+    }
+
+    .widget-input::placeholder {
+      color: rgba(209, 213, 219, 0.3);
+    }
+
+    /* Teks Manual Written (Font Script) */
+    .manual-date {
+      font-family: 'Italianno', cursive;
+      color: var(--accent-mauve);
+      font-size: 1.4rem;
+    }
